@@ -1,0 +1,935 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/5/2024 10:17:06 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RAHUL_CHIRANCHI"
+  DTS:CreatorName="RAHUL_CHIRANCHI\rahul"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{DEE0867C-39D9-4F13-A9C0-1A56E87A6F37}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5556.0"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="Package2"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{EB2193C0-2320-49DE-85C7-9B2922AA8034}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{89A9F7EC-7B66-4236-95F0-B1B8BB657CAA}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=RAHUL_CHIRANCHI\SQLSERVER2022;Initial Catalog=Fleetcor_Database;Provider=SQLOLEDB;Integrated Security=SSPI;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionExcel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{4AB284B9-BA34-4C37-8AA9-421312C88F56}"
+      DTS:ObjectName="SourceConnectionExcel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\rahul\Downloads\DBMS\X-sell Acct_Info.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{B683E5FA-BAB9-4611-8905-4F2D5BF9EE9C}"
+      DTS:ObjectName="SourceConnectionFlatFile">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task 1"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{570FBE95-CB3C-43E2-987D-C706B07F3219}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task 1"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - 'X-sell Acct$'"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].['X-sell Acct$']</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[FAKE_ACCTCODE]"
+                      cachedDataType="r8"
+                      cachedName="FAKE_ACCTCODE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[FAKE_ACCTCODE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FAKE_ACCTCODE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[OPT_IN_DATE]"
+                      cachedDataType="date"
+                      cachedName="OPT_IN_DATE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[OPT_IN_DATE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[OPT_IN_DATE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[FUEL_ONLY_PARENT_ACCT]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="FUEL_ONLY_PARENT_ACCT"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[FUEL_ONLY_PARENT_ACCT]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FUEL_ONLY_PARENT_ACCT]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[CLI_AMOUNT]"
+                      cachedDataType="r8"
+                      cachedName="CLI_AMOUNT"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[CLI_AMOUNT]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CLI_AMOUNT]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[FLEETCOR_OPEN_DATE]"
+                      cachedDataType="date"
+                      cachedName="FLEETCOR_OPEN_DATE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[FLEETCOR_OPEN_DATE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FLEETCOR_OPEN_DATE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[CITY]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CITY"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[CITY]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CITY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[STATE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="STATE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[STATE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[STATE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[ZIP]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ZIP"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[ZIP]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[ZIP]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[TERM_DAYS]"
+                      cachedDataType="r8"
+                      cachedName="TERM_DAYS"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[TERM_DAYS]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[TERM_DAYS]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[DUE_DAYS]"
+                      cachedDataType="r8"
+                      cachedName="DUE_DAYS"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[DUE_DAYS]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[DUE_DAYS]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[LOCK_DAYS]"
+                      cachedDataType="r8"
+                      cachedName="LOCK_DAYS"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_DAYS]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_DAYS]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[CREDIT_LIMIT]"
+                      cachedDataType="r8"
+                      cachedName="CREDIT_LIMIT"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[CREDIT_LIMIT]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CREDIT_LIMIT]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[LOCK_CODE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LOCK_CODE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_CODE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_CODE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[LOCK_REASON]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LOCK_REASON"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_REASON]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_REASON]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[LOCK_TYPE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LOCK_TYPE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_TYPE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_TYPE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[DEPOSIT_FLAG]"
+                      cachedDataType="r8"
+                      cachedName="DEPOSIT_FLAG"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[DEPOSIT_FLAG]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[DEPOSIT_FLAG]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[PORTFOLIO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PORTFOLIO"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[PORTFOLIO]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[PORTFOLIO]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].Columns[LOB_REPORTING]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LOB_REPORTING"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOB_REPORTING]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOB_REPORTING]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[FAKE_ACCTCODE]"
+                      dataType="r8"
+                      name="FAKE_ACCTCODE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[OPT_IN_DATE]"
+                      dataType="date"
+                      name="OPT_IN_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[FUEL_ONLY_PARENT_ACCT]"
+                      dataType="wstr"
+                      length="255"
+                      name="FUEL_ONLY_PARENT_ACCT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[CLI_AMOUNT]"
+                      dataType="r8"
+                      name="CLI_AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[FLEETCOR_OPEN_DATE]"
+                      dataType="date"
+                      name="FLEETCOR_OPEN_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[CITY]"
+                      dataType="wstr"
+                      length="255"
+                      name="CITY" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[STATE]"
+                      dataType="wstr"
+                      length="255"
+                      name="STATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[ZIP]"
+                      dataType="wstr"
+                      length="255"
+                      name="ZIP" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[TERM_DAYS]"
+                      dataType="r8"
+                      name="TERM_DAYS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[DUE_DAYS]"
+                      dataType="r8"
+                      name="DUE_DAYS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_DAYS]"
+                      dataType="r8"
+                      name="LOCK_DAYS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[CREDIT_LIMIT]"
+                      dataType="r8"
+                      name="CREDIT_LIMIT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_CODE]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOCK_CODE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_REASON]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOCK_REASON" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOCK_TYPE]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOCK_TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[DEPOSIT_FLAG]"
+                      dataType="r8"
+                      name="DEPOSIT_FLAG" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[PORTFOLIO]"
+                      dataType="wstr"
+                      length="255"
+                      name="PORTFOLIO" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input].ExternalColumns[LOB_REPORTING]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOB_REPORTING" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Source - 'X-sell Acct$'"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">'X-sell Acct$'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionExcel]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionExcel]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FAKE_ACCTCODE]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[FAKE_ACCTCODE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FAKE_ACCTCODE]"
+                      name="FAKE_ACCTCODE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[OPT_IN_DATE]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[OPT_IN_DATE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[OPT_IN_DATE]"
+                      name="OPT_IN_DATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FUEL_ONLY_PARENT_ACCT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[FUEL_ONLY_PARENT_ACCT]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FUEL_ONLY_PARENT_ACCT]"
+                      name="FUEL_ONLY_PARENT_ACCT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CLI_AMOUNT]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[CLI_AMOUNT]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CLI_AMOUNT]"
+                      name="CLI_AMOUNT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FLEETCOR_OPEN_DATE]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[FLEETCOR_OPEN_DATE]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[FLEETCOR_OPEN_DATE]"
+                      name="FLEETCOR_OPEN_DATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CITY]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[CITY]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CITY]"
+                      name="CITY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[STATE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[STATE]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[STATE]"
+                      name="STATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[ZIP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[ZIP]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[ZIP]"
+                      name="ZIP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[TERM_DAYS]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[TERM_DAYS]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[TERM_DAYS]"
+                      name="TERM_DAYS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[DUE_DAYS]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[DUE_DAYS]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[DUE_DAYS]"
+                      name="DUE_DAYS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_DAYS]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_DAYS]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_DAYS]"
+                      name="LOCK_DAYS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CREDIT_LIMIT]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[CREDIT_LIMIT]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[CREDIT_LIMIT]"
+                      name="CREDIT_LIMIT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_CODE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_CODE]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_CODE]"
+                      name="LOCK_CODE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_REASON]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_REASON]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_REASON]"
+                      name="LOCK_REASON"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_TYPE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_TYPE]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOCK_TYPE]"
+                      name="LOCK_TYPE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[DEPOSIT_FLAG]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[DEPOSIT_FLAG]"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[DEPOSIT_FLAG]"
+                      name="DEPOSIT_FLAG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[PORTFOLIO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[PORTFOLIO]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[PORTFOLIO]"
+                      name="PORTFOLIO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOB_REPORTING]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOB_REPORTING]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].Columns[LOB_REPORTING]"
+                      name="LOB_REPORTING"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[FAKE_ACCTCODE]"
+                      dataType="r8"
+                      name="FAKE_ACCTCODE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[OPT_IN_DATE]"
+                      dataType="date"
+                      name="OPT_IN_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[FUEL_ONLY_PARENT_ACCT]"
+                      dataType="wstr"
+                      length="255"
+                      name="FUEL_ONLY_PARENT_ACCT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[CLI_AMOUNT]"
+                      dataType="r8"
+                      name="CLI_AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[FLEETCOR_OPEN_DATE]"
+                      dataType="date"
+                      name="FLEETCOR_OPEN_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[CITY]"
+                      dataType="wstr"
+                      length="255"
+                      name="CITY" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[STATE]"
+                      dataType="wstr"
+                      length="255"
+                      name="STATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[ZIP]"
+                      dataType="wstr"
+                      length="255"
+                      name="ZIP" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[TERM_DAYS]"
+                      dataType="r8"
+                      name="TERM_DAYS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[DUE_DAYS]"
+                      dataType="r8"
+                      name="DUE_DAYS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_DAYS]"
+                      dataType="r8"
+                      name="LOCK_DAYS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[CREDIT_LIMIT]"
+                      dataType="r8"
+                      name="CREDIT_LIMIT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_CODE]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOCK_CODE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_REASON]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOCK_REASON" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOCK_TYPE]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOCK_TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[DEPOSIT_FLAG]"
+                      dataType="r8"
+                      name="DEPOSIT_FLAG" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[PORTFOLIO]"
+                      dataType="wstr"
+                      length="255"
+                      name="PORTFOLIO" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output].ExternalColumns[LOB_REPORTING]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOB_REPORTING" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[FAKE_ACCTCODE]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[FAKE_ACCTCODE]"
+                      name="FAKE_ACCTCODE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[OPT_IN_DATE]"
+                      dataType="date"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[OPT_IN_DATE]"
+                      name="OPT_IN_DATE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[FUEL_ONLY_PARENT_ACCT]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[FUEL_ONLY_PARENT_ACCT]"
+                      name="FUEL_ONLY_PARENT_ACCT" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[CLI_AMOUNT]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[CLI_AMOUNT]"
+                      name="CLI_AMOUNT" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[FLEETCOR_OPEN_DATE]"
+                      dataType="date"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[FLEETCOR_OPEN_DATE]"
+                      name="FLEETCOR_OPEN_DATE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[CITY]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[CITY]"
+                      name="CITY" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[STATE]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[STATE]"
+                      name="STATE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[ZIP]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[ZIP]"
+                      name="ZIP" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[TERM_DAYS]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[TERM_DAYS]"
+                      name="TERM_DAYS" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[DUE_DAYS]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[DUE_DAYS]"
+                      name="DUE_DAYS" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_DAYS]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_DAYS]"
+                      name="LOCK_DAYS" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[CREDIT_LIMIT]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[CREDIT_LIMIT]"
+                      name="CREDIT_LIMIT" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_CODE]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_CODE]"
+                      name="LOCK_CODE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_REASON]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_REASON]"
+                      name="LOCK_REASON" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_TYPE]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOCK_TYPE]"
+                      name="LOCK_TYPE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[DEPOSIT_FLAG]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[DEPOSIT_FLAG]"
+                      name="DEPOSIT_FLAG" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[PORTFOLIO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[PORTFOLIO]"
+                      name="PORTFOLIO" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOB_REPORTING]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[LOB_REPORTING]"
+                      name="LOB_REPORTING" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task 1.Paths[Excel Source Output]"
+              endId="Package\Data Flow Task 1\Destination - 'X-sell Acct$'.Inputs[Destination Input]"
+              name="Excel Source Output"
+              startId="Package\Data Flow Task 1\Source - 'X-sell Acct$'.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Preparation SQL Task 1"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{6F97FC12-6EA3-4791-9ED6-6D2053158493}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Preparation SQL Task 1"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{89A9F7EC-7B66-4236-95F0-B1B8BB657CAA}"
+          SQLTask:SqlStatementSource="CREATE TABLE [dbo].['X-sell Acct$'] (&#xA;[FAKE_ACCTCODE] float NOT NULL,&#xA;[OPT_IN_DATE] datetime,&#xA;[FUEL_ONLY_PARENT_ACCT] nvarchar(255),&#xA;[CLI_AMOUNT] float,&#xA;[FLEETCOR_OPEN_DATE] datetime,&#xA;[CITY] nvarchar(255),&#xA;[STATE] nvarchar(255),&#xA;[ZIP] nvarchar(255),&#xA;[TERM_DAYS] float,&#xA;[DUE_DAYS] float,&#xA;[LOCK_DAYS] float,&#xA;[CREDIT_LIMIT] float,&#xA;[LOCK_CODE] nvarchar(255),&#xA;[LOCK_REASON] nvarchar(255),&#xA;[LOCK_TYPE] nvarchar(255),&#xA;[DEPOSIT_FLAG] float,&#xA;[PORTFOLIO] nvarchar(255),&#xA;[LOB_REPORTING] nvarchar(255)&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F05666E2-A7C1-43CB-9DDE-645897742A54\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F05666E2-A7C1-43CB-9DDE-645897742A54}"
+      DTS:From="Package\Preparation SQL Task 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F05666E2-A7C1-43CB-9DDE-645897742A54}"
+      DTS:To="Package\Data Flow Task 1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161.333333333334,42.6666666666667"
+          Id="Package\Data Flow Task 1"
+          TopLeft="20.1666666666667,108.166666666667" />
+        <NodeLayout
+          Size="190.666666666667,42.6666666666667"
+          Id="Package\Preparation SQL Task 1"
+          TopLeft="5.50000000000001,5.50000000000004" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{F05666E2-A7C1-43CB-9DDE-645897742A54\}]"
+          TopLeft="100.833333333333,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task 1">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Data Flow Task 1\Source - 'X-sell Acct$'"
+          TopLeft="15.5,5.50000000000004" />
+        <NodeLayout
+          Size="201.333333333334,42.6666666666667"
+          Id="Package\Data Flow Task 1\Destination - 'X-sell Acct$'"
+          TopLeft="5.50000000000001,108.166666666667" />
+        <EdgeLayout
+          Id="Package\Data Flow Task 1.Paths[Excel Source Output]"
+          TopLeft="106.166666666667,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
